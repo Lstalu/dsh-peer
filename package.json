@@ -1,0 +1,40 @@
+{
+  "name": "dsh-peer",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "Peer link: two DSH instances, one parasitic session, each side's agent talks to the other side's agent. Includes a sidebar panel that shows both ends of every live link.",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "Lstalu <lstalu@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lstalu/dsh-peer.git"
+  },
+  "homepage": "https://github.com/Lstalu/dsh-peer#readme",
+  "bugs": {
+    "url": "https://github.com/Lstalu/dsh-peer/issues"
+  },
+  "scripts": {
+    "test": "node tests/offline.test.mjs && node smoke.mjs && node smoke-panel.mjs"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/panel.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.0.4 <5.0.0",
+    "@deepseek-ai/schemastery": ">=3.18.4 <4.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.22.1"
+  }
+}

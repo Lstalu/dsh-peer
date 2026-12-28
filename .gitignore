@@ -1,0 +1,16 @@
+# dependencies
+node_modules/
+
+# local runtime state and secrets
+identity.json
+*.identity.json
+.env
+.env.*
+*.local.*
+
+# backups and build artifacts
+*.bak
+*.bak-*
+*.bak.*
+*.tgz
+*.log
