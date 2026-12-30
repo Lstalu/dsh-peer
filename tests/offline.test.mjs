@@ -254,7 +254,7 @@ function fakeRes() {
   return { status: null, headers: null, text: '', writeHead(status, headers) { this.status = status; this.headers = headers }, end(chunk) { if (chunk !== undefined) this.text += String(chunk) } }
 }
 
-await ok('apply（mock rc5 宿主）：路由经 ctx.effect 托管、同源防护、工具注册、connect 入口校验', async () => {
+await ok('apply（DSH 0.3/0.4 宿主契约）：路由与工具经 ctx.effect 托管、同源防护、connect 入口校验', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'dsh-peer-host-'))
   const routes = new Map()
   const tools = []
@@ -263,7 +263,10 @@ await ok('apply（mock rc5 宿主）：路由经 ctx.effect 托管、同源防�
   const ctx = {
     logger: { info() {}, warn() {}, error() {}, debug() {} },
     workingDirectory: { defaultDirectory: dir, get: () => dir },
-    tools: { register(tool) { tools.push(tool); return () => {} } },
+    tools: { register(tool) {
+      tools.push(tool)
+      return () => { const i = tools.indexOf(tool); if (i >= 0) tools.splice(i, 1) }
+    } },
     webServer: {
       register(route) {
         const key = `${route.kind} ${route.path}`
@@ -324,6 +327,7 @@ await ok('apply（mock rc5 宿主）：路由经 ctx.effect 托管、同源防�
     // 生命周期：dispose 会摘掉路由
     for (const dispose of cleanups.splice(0)) await dispose()
     assert.equal(routes.size, 0, 'dispose 后 /peer/panel 路由仍残留')
+    assert.equal(tools.length, 0, 'dispose 后 peer 工具仍残留（未交还 register disposer）')
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

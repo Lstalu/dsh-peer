@@ -1,6 +1,6 @@
 {
   "name": "dsh-peer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Peer link: two DSH instances, one parasitic session, each side's agent talks to the other side's agent. Includes a sidebar panel that shows both ends of every live link.",
   "main": "lib/index.js",
